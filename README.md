@@ -151,8 +151,6 @@ Free — Pro cannot be unlocked. Artifacts: `UsageCheck-macos` (.dmg + .app),
   `%APPDATA%`, background poller, CLI credential import (including Claude
   Keychain on macOS; Pro: Cursor `state.vscdb`, Grok clipboard/env or CLI session, Higgsfield
   / MiniMax / Augment / Bailian pure CLI references).
-- `ui/` — legacy Vite frontend (unused by the tray-menu shell; kept for
-  optional future UI work).
 - `Sources/` — the original Swift/macOS-only menu bar app. **Reference only**;
   it is not built or maintained as part of this rewrite.
 
@@ -161,13 +159,14 @@ Free — Pro cannot be unlocked. Artifacts: `UsageCheck-macos` (.dmg + .app),
 Prerequisites:
 
 - Rust (stable toolchain) with `cargo`
-- Node.js + npm
 - Optional: [`tauri-cli`](https://tauri.app/) for installer bundles
   (`cargo install tauri-cli --version "^2"`)
 
-The tray-menu shell does not need the Vite UI. Build and run:
+The native tray needs no JavaScript build. In a fresh checkout, create the
+empty HTML asset required by Tauri before building:
 
 ```sh
+./scripts/bootstrap-dev.sh
 cargo build -p usage-app --release
 ./target/release/usage-app          # macOS / Linux
 # target\release\usage-app.exe      # Windows
@@ -184,9 +183,7 @@ cargo install tauri-cli --version "^2"
 **macOS DMG** (on a Mac):
 
 ```sh
-mkdir -p ui/dist && printf '%s\n' '<!doctype html><html><body></body></html>' > ui/dist/index.html
-cd src-tauri
-cargo tauri build --bundles dmg,app
+./scripts/build-edition.sh --bundles dmg,app
 # → target/release/bundle/dmg/UsageCheck_*.dmg
 # → target/release/bundle/macos/UsageCheck.app
 ```
@@ -210,8 +207,7 @@ xattr -cr /Applications/UsageCheck.app
 Local Windows build:
 
 ```sh
-cd src-tauri
-cargo tauri build --bundles nsis,msi
+bash scripts/build-edition.sh --bundles nsis,msi
 # → target/release/bundle/nsis/UsageCheck_*-setup.exe
 # → target/release/bundle/msi/UsageCheck_*.msi
 ```
