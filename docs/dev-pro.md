@@ -18,7 +18,7 @@ Run this before a local build:
 ./scripts/bootstrap-dev.sh
 ```
 
-It creates a tiny ignored `ui/dist/index.html` only when `ui/dist` is absent.
+It creates a tiny ignored `ui/dist/index.html` when the file is missing.
 UsageCheck's tray UI is native and never renders it; it merely prevents
 Tauri's fresh-checkout macro failure:
 
@@ -26,7 +26,7 @@ Tauri's fresh-checkout macro failure:
 error: proc macro panicked ... frontendDist ... "../ui/dist" but this path doesn't exist
 ```
 
-The script is idempotent and does nothing when `ui/dist` already exists.
+The script is idempotent and does nothing when `ui/dist/index.html` already exists.
 
 ## Real activation path
 

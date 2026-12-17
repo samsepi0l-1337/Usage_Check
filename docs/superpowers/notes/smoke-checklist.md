@@ -1,6 +1,10 @@
 # Manual E2E Smoke Checklist — UsageCheck (Tauri app)
 
-This checklist covers behavior that cannot be validated headlessly (GUI rendering,
+> Historical checklist for the retired web popup. For the native tray, use
+> `scripts/test-native-assets.sh` for the local asset check, then verify the
+> real tray menu opens on macOS and Windows without showing a separate window.
+
+This historical checklist covers behavior that cannot be validated headlessly (GUI rendering,
 system tray, OS keychain, and live browser OAuth against real provider endpoints).
 A human must run through this on macOS and, when available, Windows before a
 release is considered smoke-tested.
